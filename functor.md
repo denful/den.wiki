@@ -1,0 +1,1 @@
+# The `__functor` pattern.

@@ -5,19 +5,25 @@
 [Welcome to Den](welcome.md)
 [Quick-start](start.md)
 
-[Declarative systems]()
-[Aspect-oriented configurations]()
-[Static aspects (attribute sets)]()
-[The `den.default` aspect]()
+- [Den Basics]()
+  -  [Declarative systems](declarative.md)
+  -  [Aspect-oriented configurations](aspects.md)
+  -  [The One `den.default` aspect](default.md)
+
+- [Den Aspects]()
+  - [Static aspects (attribute sets)](statics.md)
+  - [Parametric aspects (functions)](parametric.md)
+
+- [The Core of Den]()
+  - [Funk-tor aspects](functor.md)
+
 
 [Included and replaceable Batteries]()
-[Parametric aspects (functions)]()
 [Context-aware aspects (arguments)]()
 
 [Social-enabled aspects (namespaces)]()
 [Community support (discussions)]()
 
-[The core of Den (functors)]()
 [Bi-directional dependencies]()
 [Augmented and Intent contexts]()
 
