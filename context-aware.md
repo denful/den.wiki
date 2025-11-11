@@ -56,7 +56,8 @@ This means that the `den.default` aspect is nothing more than a router that will
 
 Context-adaptation refers to changing the context of an existing aspect making it provide a different set of modules.
 
-An aspect using `parametric { ... }` becomes a fixed or known-context aspect and can be included as if it was an static aspect without having to call it as a function.
+An aspect calling `parametric` with an attribute-set,
+becomes a fixed or known-context aspect and can be included as if it was an static aspect without having to call it as a function.
 
 This example adapts an aspect by replacing its inner `__functor` twice.
 
@@ -76,3 +77,18 @@ let
 
 in adapted
 ```
+
+## Incremental Contexts
+
+The `den.lib.parametric.expands` functor allows to append an attribute set to whatever context is recieved at call.
+
+```nix
+# will merge { y = 1; } with whatever context is given
+adapted = den.lib.parametric.expands { y = 1; } incremented;
+```
+
+## Advanced Context Handling.
+
+You can either provide your own `__functor` or use `den.lib.parametric (fn)`, where `fn` is `apply -> aspect -> ctx -> aspect`. That is, it takes an apply (`ctx -> include -> aspect`) function that will apply the context to each of the original aspect includes, and return all results as includes of a new aspect.
+
+The [code](nix/lib.nix) for this is probably clearer than my explaination of it.

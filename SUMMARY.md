@@ -18,6 +18,9 @@
   - [Functors in aspects](functor.md)
   - [Context-aware aspects](context-aware.md)
 
+- [Den's Dependency System]()
+  - [The initial Contexts](initial-context.md)
+
 
 [Included and replaceable Batteries]()
 
