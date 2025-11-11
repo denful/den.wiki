@@ -1,4 +1,4 @@
-# Parametric aspects. _Functions_ into aspects.
+# Dynamic aspects. _Functions_ into aspects.
 
 The second type are **functions** that return an aspect. Very much akin to a Nix `module` also being a function-to-module.
 

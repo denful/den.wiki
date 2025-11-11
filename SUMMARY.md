@@ -10,16 +10,16 @@
   -  [Aspect-oriented configurations](aspects.md)
   -  [The One `den.default` aspect](default.md)
 
-- [Den Aspects]()
+- [Including Aspects]()
   - [Static aspects (attribute sets)](statics.md)
-  - [Parametric aspects (functions)](parametric.md)
+  - [Dynamic aspects (functions)](parametric.md)
 
-- [The Core of Den]()
-  - [Funk-tor aspects](functor.md)
+- [The Funk-core of Den]()
+  - [Functors in aspects](functor.md)
+  - [Context-aware aspects](context-aware.md)
 
 
 [Included and replaceable Batteries]()
-[Context-aware aspects (arguments)]()
 
 [Social-enabled aspects (namespaces)]()
 [Community support (discussions)]()
