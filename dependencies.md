@@ -6,21 +6,21 @@ Den implements its [dependency](modules/aspects/dependencies.nix) system between
 
 When configuring an OS, like NixOS or nix-darwin, Den starts with the arguments (context) `{ OS }` and applies them to a `hostAspect`. It is then [expanded](modules/aspects/dependencies.nix) to provide the entire OS configuration by including:
 
-- `hostAspect { host }`
-- `hostAspect { OS, fromHost, host }`
+- `hostAspect { host }` includes the host owned and static imports.
+- `hostAspect { OS, fromHost, host }` parametric imports from host
 - and for each host user, it also includes:
-- `userAspect { user }`
-- `userAspect { OS, fromUser, user, host }`
-- `hostAspect { OS, fromHost, user, host }`
+- `userAspect { user }` includes the user owned and static imports.
+- `userAspect { OS, fromUser, user, host }` parametric imports from user
+- `hostAspect { OS, fromHost, user, host }` parametric imports from host
 
 ## The `HM` _Intent_ Context
 
 Similarly, when resolving a Home-managed configuration, [home-manager.nix](modules/aspects/provides/home-manager.nix) starts with an initial intent context `{ HM }`, which is later expanded to include:
 
-- `hostAspect { host }`
-- `hostAspect { HM, fromHost, host, user }`
-- `userAspect { user }`
-- `userAspect { HM, fromUser, user, host }`
+- `hostAspect { host }` includes the host owned and static imports
+- `hostAspect { HM, fromHost, host, user }` parametric imports from host
+- `userAspect { user }` includes the user owned and static imports
+- `userAspect { HM, fromUser, user, host }` parametric imports from user
 
 ## How This Relates to `den.default.includes`
 
@@ -34,7 +34,7 @@ den.default.includes = [
 ];
 ```
 
-An `OS` context will produce four different includes according to the table above. This is because the `{ host, ...}` context is too loose and applies multiple times on the host and for each user. To prevent this, you need to make the arguments more explicit by requesting a larger context or by using `den.lib.takes.exactly`:
+This function, when an `OS` context expands, will produce may different includes according to the table above. This is because `den.default` is `parametric.atLeast` and the `{ host, ...}` context is too loose and applies multiple times on the host and for each user. To prevent this, you need to make the arguments more explicit by requesting a larger context or by using `den.lib.takes.exactly`:
 
 ```nix
 den.default.includes = [
@@ -46,7 +46,9 @@ This will only be included once, when the context is exactly `{ host }`.
 
 ## With Great Power Comes Great Responsibility
 
-Given the flexibility of `den.default`, it is recommended to either use precise contexts or install parametric aspects specifically at the host, user, or home aspects instead of `den.default`.
+Given the flexibility of `den.default`, it is recommended to either use precise contexts or install parametric aspects specifically at the host, user, or home aspects instead of abusing `den.default`.
+
+As an example of creating your own routers, see the default-template's [routes.nix](templates/default/modules/aspects/eg/routes.nix)
 
 ## Creating Your Own Intent Context
 
