@@ -18,18 +18,18 @@
   - [Functors in aspects](functor.md)
   - [Context-aware aspects](context-aware.md)
 
-- [Den's Dependency System]()
-  - [The initial Contexts](initial-context.md)
+- [Dependency System]()
+  - [Intent Contexts](dependencies.md)
 
+- [Built-in Features]()
+  - [Included and replaceable Batteries](batteries.md)
+  - [Context data instead of specialArgs](special-args.md)
+  - [Bi-directional dependencies](bidirectional.md)
+  - [Custom factories for any Nix `class`](factories.md)
+  - [Different input channels per system](channels.md)
 
-[Included and replaceable Batteries]()
+- [Social Den]()
+  - [Shareable aspects (namespaces)](namespaces.md)
+  - [Community support (discussions)](discussions.md)
+  - [Contributing Guide](contributing.md)
 
-[Social-enabled aspects (namespaces)]()
-[Community support (discussions)]()
-
-[Bi-directional dependencies]()
-[Augmented and Intent contexts]()
-
-[Custom factories for any Nix `class`]()
-[Different input channels per system]()
-[Context objects instead of specialArgs]()
