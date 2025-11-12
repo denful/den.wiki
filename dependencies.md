@@ -30,11 +30,11 @@ If you add a function like this:
 
 ```nix
 den.default.includes = [
-  ({ user, ... }: { nixos.x = 1; })
+  ({ host, ... }: { nixos.x = 1; })
 ];
 ```
 
-An `OS` context will produce four different includes according to the table above. This is because the `{ user, ...}` context is too loose and applies multiple times on the host and for each user. To prevent this, you need to make the arguments more explicit by requesting a larger context or by using `den.lib.takes.exactly`:
+An `OS` context will produce four different includes according to the table above. This is because the `{ host, ...}` context is too loose and applies multiple times on the host and for each user. To prevent this, you need to make the arguments more explicit by requesting a larger context or by using `den.lib.takes.exactly`:
 
 ```nix
 den.default.includes = [
