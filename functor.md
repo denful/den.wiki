@@ -1,19 +1,19 @@
-# The `__functor` pattern.
+# The `__functor` Pattern
 
-In Nix, any attribute-set that has a `__functor` attribute can be applied as if it was a function with internal state.
+In Nix, any attribute set with a `__functor` attribute can be applied as if it were a function with internal state.
 
 ```nix
 let 
-dup = {
-  by = 2;
-  __functor = self: num: self.by * num;
-};
+  dup = {
+    by = 2;
+    __functor = self: num: self.by * num;
+  };
 in dup 3 # => 6
 ```
 
-## Using `<aspect>.__functor` as a __context-aware__ router.
+## Using `<aspect>.__functor` as a Context-Aware Router
 
-All aspects in `flake-aspects` have a default `__functor` attribute that looks like:
+All aspects in `flake-aspects` have a default `__functor` attribute that looks like this:
 
 ```nix
 {
@@ -22,10 +22,9 @@ All aspects in `flake-aspects` have a default `__functor` attribute that looks l
 }
 ```
 
-The default `__functor` just ignores its given argument and always returns the aspect that is being applied itself.
+The default `__functor` ignores its given argument and always returns the aspect being applied.
 
-This means that you can provide another `__functor` that instead of ignoring `context`, it is able to inspect it along with its own internal state, and as a retult return a different aspect that will ultimately provide settings.
-
+This means you can provide another `__functor` that, instead of ignoring `context`, inspects it along with its own internal state and, as a result, returns a different aspect that will ultimately provide the settings.
 
 ```nix
 {

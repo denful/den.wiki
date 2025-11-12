@@ -9,9 +9,9 @@ nix flake init -t github:vic/den
 nix flake update den
 ```
 
-After cloning it, edit the annotated [`modules/den.nix`](templates/default/modules/den.nix) file. We have tried to make the `den.nix` file self-explanatory and interesting enough. You can also keep reading about [den basics](basics.md) or other [advanced](advanced.md) topics.
+After initializing it, edit the annotated [`modules/den.nix`](templates/default/modules/den.nix) file. We have made the `den.nix` file self-explanatory and interesting. You can also read about Den basics or other advanced topics.
 
-Your new `den` includes a runnable virtual-machine, so you can edit the configuration a run the VM to test if things work instead of having to reboot all the time.
+Your new `den` includes a runnable virtual machine, so you can edit the configuration and run the VM to test if things work, instead of having to reboot constantly.
 
 Run the vm with:
 

@@ -84,7 +84,7 @@ Any module can contribute configurations to aspects.
 { den, ... }: {
   den.aspects.vic = {
     homeManager = { /* ... */ };
-    # User contribs to host
+    # User contributions to host
     nixos.users.users = {
       vic.description = "oeiuwq";
     }

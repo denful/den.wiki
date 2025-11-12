@@ -1,22 +1,22 @@
-# Declarative systems
+# Declarative Systems
 
-The first step for using Den is to declare the hosts/homes that exist on your infra.
+The first step to using Den is to declare the hosts and homes that exist in your infrastructure.
 
-This is intentionally done via a concise syntax that for the most common use is a one-liner. Usage is up to you, some people prefer having a single `hosts.nix` file and one line per host. Urgently decomissioning a host takes a single one-line change in your repo.
+This is intentionally done via a concise, one-liner syntax for the most common use cases. Usage is up to you; some people prefer a single `hosts.nix` file with one line per host. Urgently decommissioning a host requires only a single-line change in your repository.
 
 ## Hosts and Users
 
-In our next example `my-laptop` is the name of the host and `vic` the name of a user.
+In the following example, `my-laptop` is the hostname and `vic` is the username.
 
 ```nix
 den.hosts.x86_64-linux.my-laptop.users.vic = { };
 ```
 
-You can however, also nest several hosts per platform or create several users on a single host.
+However, you can also nest several hosts per platform or create multiple users on a single host.
 
-You can change whatever attribute of them that you want. See the [schema](modules/_types.nix) for reference.
+You can change any of their attributes. See the [schema](modules/_types.nix) for reference.
 
-If you do expand the attribute set, we recommend having a single module per host definition.
+If you expand the attribute set, we recommend using a single module per host definition.
 
 ```nix
 den.hosts.x86_64-linux = {
@@ -39,7 +39,7 @@ den.hosts.x86_64-linux = {
 
 ## Standalone Home-Manager
 
-Similarly, Homes declaration is simple.
+Similarly, home declarations are simple.
 
 ```nix
 den.homes.aarch64-darwin.vic = { };
@@ -47,12 +47,12 @@ den.homes.aarch64-darwin.vic = { };
 
 ## Hosts, Users and Homes are `freeform` types.
 
-You can add custom arbitrary attributes to your Host/User/Home attribute-sets. This is very handy for adding metadata, that can be used later by aspects for configuration.
+You can add arbitrary custom attributes to your Host, User, and Home attribute sets. This is useful for adding metadata that aspects can later use for configuration.
 
-For example, our [`primary-user.nix`](modules/aspects/provides/primary-user.nix) aspect, can set `wsl.defaultUser` if it finds that its `{ host }` has an `wsl` attribute.
+For example, our [`primary-user.nix`](modules/aspects/provides/primary-user.nix) aspect can set `wsl.defaultUser` if it finds that its `{ host }` has a `wsl` attribute.
 
-Host/User/Home are also submodules, you can go beyond freeform types and add new options that will be type-checked by the Nix module evaluation.
+Host, User, and Home are also submodules, allowing you to go beyond freeform types and add new options that will be type-checked by the Nix module system.
 
 ## Next Step
 
-After you have some system definitions, you can attach configurations via aspects.
+Once you have some system definitions, you can attach configurations via aspects.

@@ -1,6 +1,6 @@
-# Context data instead of specialArgs
+# Context Data Instead of `specialArgs`
 
-Since parametric (functions) aspects can take Host/User/Home data via their context (arguments). There's no need for using things like `specialArgs` in configurations.
+Since parametric (functional) aspects can take Host, User, and Home data via their context (arguments), there is no need to use `specialArgs` in configurations.
 
 ```nix
 { user, host }: {
@@ -9,5 +9,5 @@ Since parametric (functions) aspects can take Host/User/Home data via their cont
 }
 ```
 
-However, at times you might have no option, for example if you want an standalone-HM to have access to `osConfig` of a particular host, you can [achieve it](https://github.com/vic/den/discussions/32) by specifying a custom `initialize` attribute on the `home` object. Be warned that using `specialArgs` is an anti-pattern in Dendritic and should be avoided unless absolutely necessary.
+However, at times you may have no other option. For example, if you want a standalone Home-Manager to have access to the `osConfig` of a particular host, you can [achieve it](https://github.com/vic/den/discussions/32) by specifying a custom `initialize` attribute on the `home` object. Be warned that using `specialArgs` is an anti-pattern in Dendritic and should be avoided unless absolutely necessary.
 

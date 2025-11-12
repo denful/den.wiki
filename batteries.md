@@ -1,14 +1,14 @@
-# Included and replaceable Batteries
+# Included and Replaceable Batteries
 
-Den includes several opt-in [`batteries`](modules/aspects/provided). Generic aspects that serve both as examples and integrations like:
+Den includes several opt-in [`batteries`](modules/aspects/provides), which are generic aspects that serve as both examples and integrations, such as:
 
 - `home-manager` - Integrates Home-Manager into `host`s.
-- `unfree` - Enable unfree packages by name.
-- `import-tree` - Import trees of nix files, particularly useful for loading non-dendritic modules and aid in migration.
-- `define-user` - Defines a user at OS and HM levels.
-- `primary-user` - Make a user admin.
-- `user-shell` - Set a user default shell.
+- `unfree` - Enables unfree packages by name.
+- `import-tree` - Imports trees of Nix files, which is particularly useful for loading non-dendritic modules and aiding in migration.
+- `define-user` - Defines a user at the OS and HM levels.
+- `primary-user` - Makes a user an administrator.
+- `user-shell` - Sets a user's default shell.
 
-All of them are currently being [CI tested](templates/examples/modules/_example/ci) and you can look at examples of their use.
+All of them are currently being [CI tested](templates/examples/modules/_example/ci), and you can look at examples of their use.
 
 Other, more powerful batteries are available via [`denful`](https://github.com/vic/denful).

@@ -1,5 +1,5 @@
-# Different input channels per system
+# Different Input Channels per System
 
-At times you need to restric certain hosts to specific nixpkgs channels, for example a WSL system might want to use `stable` channel for Nixpkgs, Home-Manager and NixOS-WSL. 
+At times, you may need to restrict certain hosts to specific Nixpkgs channels. For example, a WSL system might need to use the `stable` channel for Nixpkgs, Home-Manager, and NixOS-WSL.
 
-Once again it is possible by using `instantiate` attribute. See examples [here](templates/examples/modules/_example/hosts.nix#L21).
+This can be achieved by using the `instantiate` attribute. See an example [here](templates/examples/modules/_example/hosts.nix#L21).

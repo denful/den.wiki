@@ -1,10 +1,10 @@
-# Dynamic aspects. _Functions_ into aspects.
+# Dynamic Aspects: Functions into Aspects
 
-The second type are **functions** that return an aspect. Very much akin to a Nix `module` also being a function-to-module.
+The second type are **functions** that return an aspect, much like a Nix `module` can be a function that returns a module.
 
-This where Den configurations start becoming truly generic and re-usable.
+This is where Den configurations become truly generic and reusable.
 
-Functional (**parametric**) aspects can be defined as let-bindings for short one-shot usage or be part of an `<aspect>.provides` attribute-set.
+Functional (**parametric**) aspects can be defined as let-bindings for short, one-shot usage or as part of an `<aspect>.provides` attribute set.
 
 Here's a simplified version of our [user-shell](modules/aspects/provides/user-shell.nix) included battery:
 
@@ -19,4 +19,4 @@ den.aspects.vic.includes = [
 ];
 ```
 
-We will continue exploring more advanced parametric, functional aspects in next sections.
+We will continue exploring more advanced parametric, functional aspects in the next sections.
