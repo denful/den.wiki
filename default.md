@@ -1,4 +1,4 @@
-# One aspect to [define](modules/aspects/define.nix) them all, and in dependencies.nix bind them.
+# One aspect to [define](modules/aspects/definition.nix) them all, and in dependencies.nix bind them.
 
 Den uses the `den.default` aspect as a backbone for providing **shared** values, since **each** Host, User, and Home automatically includes it.
 
