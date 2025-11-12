@@ -27,6 +27,7 @@
   - [Bi-directional dependencies](bidirectional.md)
   - [Custom factories for any Nix `class`](factories.md)
   - [Different input channels per system](channels.md)
+  - [Experimental: Angle-Brackets syntax](angle-brackets.md)
 
 - [Social Den]()
   - [Shareable aspects (namespaces)](namespaces.md)
