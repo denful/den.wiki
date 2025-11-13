@@ -1,55 +1,45 @@
 # Dependency System
 
-Den implements its [dependency](modules/aspects/dependencies.nix) system between Hosts, Users, and Homes by using **contexts**.
+Den implements its [dependency](modules/aspects/dependencies.nix) system between Hosts, Users, and Homes by using _contexts_.
 
+An aspect is basically a function that returns a set of configurations. The argument to this function is what Den calls a **context**; specifically, the argument's attribute names and the required arguments a [function can take](nix/fn-can-take.nix) is what decides if a function is invoked or not.
 
-## The Initial `OS` _Intent_ Context
+It is the job of Den's `takes.atLeast`, `takes.exactly`, and `funk` [combinator](nix/lib.nix) to select and apply the context only to functions from `<aspect>.includes` that support the context.
 
-When configuring an OS, like NixOS or nix-darwin, Den starts with the arguments (context) `{ OS }` and applies them to a `hostAspect`. It is then [expanded](modules/aspects/dependencies.nix) to provide the entire OS configuration by including:
-
-- `host.class` from `hostAspect { host }` includes the host owned and static imports.
-- `host.class` from `hostAspect { OS, fromHost, host }` parametric imports from host
-- and for each host user, it also includes:
-- `host.class` from `userAspect { user }` includes the user owned and static imports.
-- `host.class` from `userAspect { OS, fromUser, user, host }` parametric imports from user
-- `host.class` from `hostAspect { OS, fromHost, user, host }` parametric imports from host
-
-## The `HM` _Intent_ Context
-
-Similarly, when resolving a Home-managed configuration, [home-manager.nix](modules/aspects/provides/home-manager.nix) starts with an initial intent context `{ HM }`, which is later expanded to include:
-
-- `user.class` from `hostAspect { host }` includes the host owned and static imports
-- `user.class` from `hostAspect { HM, fromHost, host, user }` parametric imports from host
-- `user.class` from `userAspect { user }` includes the user owned and static imports
-- `user.class` from `userAspect { HM, fromUser, user, host }` parametric imports from user
+Read the following sections to learn about the different context variants that Den uses by default.
 
 ## How This Relates to `den.default.includes` or any `parametric.atLeast` functor.
 
-Remember that `den.default` is just an aspect with functor `den.lib.parametric.atLeast`.
+Remember that `den.default` is just an aspect with functor `parametric.atLeast`.
 
-If you add a function like this:
+In particular, `den.default` is the backbone of dependency resolution in Den, since all Hosts, Users, Homes include `den.default`. Dependency resolving functions are registered in `den.default.includes`, and you can provide your own. Just take the following in mind:
+
+If you add a function like this to any `parametric.atLeast` aspect:
 
 ```nix
+den.default.__functor = den.lib.parametric.atLeast;
 den.default.includes = [
   ({ host, ... }: { nixos.x = 1; })
 ];
 ```
 
-This function, when an `OS` context expands, will produce may different includes according to the table above. This is because `den.default` is `parametric.atLeast` and the `{ host, ...}` context is too loose and applies multiple times on the host and for each user. To prevent this, you need to make the arguments more explicit by requesting a larger context or by using `den.lib.takes.exactly`:
+The function will be invoked whenever a the aspect is applied to an argument that has at least the `host` attribute. This could happen for several different contexts, like `{ OS, host }` initially, and later `{ OS, host, user }` for each host user, or others like `{ HM, host, user}`, or even your own custom contexts.
+
+If the context is too loose and applies multiple times, it is possible that the resulting value of the function will produce duplicate configuration values. This is more evident on `listOf _`-type configuration options, where your function will generate duplicated values for each time the function was called.
+
+To prevent this, you need to make the function argument-names more explicit by requesting a more attributes from the context or by using `den.lib.takes.exactly` if using an smaller context:
 
 ```nix
 den.default.includes = [
-  (den.lib.takes.exactly ({ host }: { nixos.x = 1; }))
+  (den.lib.takes.exactly ({ OS, host }: { nixos.x = 1; }))
 ];
 ```
 
-This will only be included once, when the context is exactly `{ host }`.
+This will only apply to `{ OS, host }` and not to `{ OS, host, user }`. Avoiding duplication for each of the host's users.
 
 ## With Great Power Comes Great Responsibility
 
-Given the flexibility of `den.default`, it is recommended to either use precise contexts or install parametric aspects specifically at the host, user, or home aspects instead of abusing `den.default`.
-
-> To learn more about the why of Den contexts, read this [discussion](https://github.com/vic/den/discussions/81).
+Given the flexibility of `den.default`, it is recommended to use precise contexts or install parametric aspects specifically at particular host, user, or home aspects instead of abusing `den.default`.
 
 As an example of creating your own routers, see the default-template's [routes.nix](templates/default/modules/aspects/eg/routes.nix)
 

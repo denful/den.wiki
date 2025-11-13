@@ -18,8 +18,10 @@
   - [Functors in aspects](functor.md)
   - [Context-aware aspects](context-aware.md)
 
-- [Dependency System]()
-  - [Intent Contexts](dependencies.md)
+- [Dependency System](dependencies.md)
+  - [OS configuration dependencies](os-dependencies.md)
+  - [OS HomeManaged dependencies](os-hm-dependencies.md)
+  - [Standalone HomeManager dependencies](hm-dependencies.md)
 
 - [Built-in Features]()
   - [Included and replaceable Batteries](batteries.md)
