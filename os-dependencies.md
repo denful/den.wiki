@@ -1,6 +1,6 @@
 # Obtaining an OS Configuration
 
-## The Initial `OS` _Intent_ Context
+## The Initial `{ OS, host }` Context
 
 Suppose you have a single `hostAspect` and a single `userAspect`. An OS-level configuration -one whose `class` is `nixos` or `darwin`- starts by applying the hostAspect to `{ OS, host }` (the initial, or _intent_ context). Here, `host` is the `den.hosts.<system>.<host>` value, and `OS` is a self-reference to the aspect that is being applied.
 
