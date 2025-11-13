@@ -6,21 +6,21 @@ Den implements its [dependency](modules/aspects/dependencies.nix) system between
 
 When configuring an OS, like NixOS or nix-darwin, Den starts with the arguments (context) `{ OS }` and applies them to a `hostAspect`. It is then [expanded](modules/aspects/dependencies.nix) to provide the entire OS configuration by including:
 
-- `hostAspect { host }` includes the host owned and static imports.
-- `hostAspect { OS, fromHost, host }` parametric imports from host
+- `host.class` from `hostAspect { host }` includes the host owned and static imports.
+- `host.class` from `hostAspect { OS, fromHost, host }` parametric imports from host
 - and for each host user, it also includes:
-- `userAspect { user }` includes the user owned and static imports.
-- `userAspect { OS, fromUser, user, host }` parametric imports from user
-- `hostAspect { OS, fromHost, user, host }` parametric imports from host
+- `host.class` from `userAspect { user }` includes the user owned and static imports.
+- `host.class` from `userAspect { OS, fromUser, user, host }` parametric imports from user
+- `host.class` from `hostAspect { OS, fromHost, user, host }` parametric imports from host
 
 ## The `HM` _Intent_ Context
 
 Similarly, when resolving a Home-managed configuration, [home-manager.nix](modules/aspects/provides/home-manager.nix) starts with an initial intent context `{ HM }`, which is later expanded to include:
 
-- `hostAspect { host }` includes the host owned and static imports
-- `hostAspect { HM, fromHost, host, user }` parametric imports from host
-- `userAspect { user }` includes the user owned and static imports
-- `userAspect { HM, fromUser, user, host }` parametric imports from user
+- `user.class` from `hostAspect { host }` includes the host owned and static imports
+- `user.class` from `hostAspect { HM, fromHost, host, user }` parametric imports from host
+- `user.class` from `userAspect { user }` includes the user owned and static imports
+- `user.class` from `userAspect { HM, fromUser, user, host }` parametric imports from user
 
 ## How This Relates to `den.default.includes`
 
