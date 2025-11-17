@@ -4,7 +4,7 @@ The second type are **functions** that return an aspect, much like a Nix `module
 
 This is where Den configurations become truly generic and reusable.
 
-Functional (**parametric**) aspects can be defined as let-bindings for short, one-shot usage or as part of an `<aspect>.provides` attribute set.
+Functional aspects can be defined as let-bindings for short, one-shot usage or as part of an `<aspect>.provides` attribute set.
 
 Here's a simplified version of our [user-shell](modules/aspects/provides/user-shell.nix) included battery:
 
@@ -19,4 +19,4 @@ den.aspects.vic.includes = [
 ];
 ```
 
-We will continue exploring more advanced parametric, functional aspects in the next sections.
+We will continue exploring more advanced functional aspects in the next sections.

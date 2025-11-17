@@ -1,6 +1,6 @@
 # Context Data Instead of `specialArgs`
 
-Since parametric (functional) aspects can take Host, User, and Home data via their context (arguments), there is no need to use `specialArgs` in configurations.
+Since (functional) aspects can take Host, User, and Home data via their context (arguments), there is no need to use `specialArgs` in configurations.
 
 ```nix
 { user, host }: {
