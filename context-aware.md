@@ -6,9 +6,9 @@ Be sure to read the section about [Functors](functor.html).
 
 > A **Parametric** aspect is one whose sole purpose is to dispatch to its `.includes` _functions_ based on an existing context.
 
-You create a parametric aspect by using one of the `den.lib.parametric` combinators detailed below.
+You create a parametric aspect by using one of the `den.lib.parametric` functors detailed below.
 
-The most common and frequenly used is the `den.lib.parametric` function itself, it expects an **attribute-set** and creates a parametric aspect from it.
+The most common and frequenly used is the `den.lib.parametric` function itself, it expects an non-functional aspect as an **attribute-set** and creates a parametric aspect from it.
 
 ```nix
 den.aspects.foo = den.lib.parametric {
@@ -19,10 +19,10 @@ den.aspects.foo = den.lib.parametric {
 
 The `foo` aspect will be able to take any type of context (argument), for example it can be applied with `foo { x = 1; }` and `foo` will **forward** the same context `{ x }` to `bar` or any other of its `.includes` as long as they can take `atLeast` the same argument names.
 
-> IMPORTANT: The `parametric` function is an alias for the `parametric.withOwn` combinator. All other combinators focus **only** on applying context to functions from their includes list. However, `parametric.withOwn` is an `parametric.atLeast` that **also** includes the aspect's owned modules and static imports in its result. This is to aid creating chains of parametric aspects conveniently.
-
 
 ## The `parametric.exactly` Functor
+
+> IMPORTANT: `parametric.exactly` **only** dispatches to `.includes` functions. It will not take care of _owned_ configurations. For that use `parametric` function itself, or `(parametric.withOwn parametric.exactly)`.
 
 For example:
 
@@ -41,6 +41,8 @@ in F
 When the `F` aspect is applied like `F { x = 0; y = 1; }`, it will only invoke the `b` function, since it is the ONLY function that takes exactly the named arguments `{ x, y }`, no more, no less.
 
 ## The `parametric.atLeast` Functor
+
+> IMPORTANT: `parametric.atLeast` **only** dispatches to `.includes` functions. It will not take care of _owned_ configurations. For that use `parametric` function itself, or `(parametric.withOwn parametric.atLeast)`.
 
 Using the same example as before:
 
@@ -63,10 +65,16 @@ Calling `F { x = 1; y = 2; }` will invoke `a` and `b`, including both of their r
 The [complete definition](modules/aspects/defaults.nix) of `den.default` is as follows:
 
 ```nix
-den.default.__functor = den.lib.parametric.atLeast;
+den.default = den.lib.parametric.atLeast { };
 ```
 
 This means that the `den.default` aspect is nothing more than a router that will include results from its `.includes` functions according to the current context.
+
+## The `parametric.withOwn` combinator.
+
+The `parametric` function itself is an alias for `parametric.withOwn parametric.atLeast`.
+Meaning that it will behave like `parametric.atLeast` but it will
+*also* include the aspect _owned_ modules and _static_ includes.
 
 ## Fixed-Context Aspects and Context Adaptation
 
@@ -99,24 +107,24 @@ in adapted
 
 ## Advanced Context Handling
 
-You can either provide your own `__functor` or use `den.lib.parametric (fn)`, where `fn` is `apply -> aspect -> ctx -> aspect`. This takes an `apply` (`ctx -> include -> aspect`) function that will apply the context to each of the original aspect's includes and return all results as includes of a new aspect.
-
-The [code](nix/lib.nix) for this is probably clearer than my explanation.
-
-
-Also, note that since all parmetric combinators are themselves functors, the following two are exactly the same:
+Note that since all `den.lib.parametric` combinators are themselves functors, the following two are exactly the same:
 
 ```nix
-# constructor style
+# functional style: applying to an aspect.
 parametric.atLeast {
   includes = [ a b ];
 };
 
-# setting __functor attribute
+# attribute style: setting __functor attribute.
 {
   includes = [ a b ];
   __functor = parametric.atLeast;
 }
 ```
 
-The first is more idiomatic and does not surfaces the internal `__functor` unless more advanced stuff are needed.
+The first alternative is the recommended use, since it is more idiomatic and does not
+surfaces knowledge about the internal `__functor`.
+
+However, for more advanced aspects, you can provide your own `__functor` attribute.
+Read the [`parametric` code](nix/lib.nix) for how to build your own.
+
