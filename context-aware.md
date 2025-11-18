@@ -20,6 +20,7 @@ den.aspects.foo = den.lib.parametric {
 The `foo` aspect will be able to take any type of context (argument), for example it can be applied with `foo { x = 1; }` and `foo` will **forward** the same context `{ x }` to `bar` or any other of its `.includes` as long as they can take `atLeast` the same argument names.
 
 
+
 ## The `parametric.exactly` Functor
 
 > IMPORTANT: `parametric.exactly` **only** dispatches to `.includes` functions. It will not take care of _owned_ configurations. For that use `parametric` function itself, or `(parametric.withOwn parametric.exactly)`.
@@ -128,3 +129,4 @@ surfaces knowledge about the internal `__functor`.
 However, for more advanced aspects, you can provide your own `__functor` attribute.
 Read the [`parametric` code](nix/lib.nix) for how to build your own.
 
+Also, reading the [tests](templates/examples/modules/_example/ci/parametric-with-owned.nix) for these parametric functors can be of help.
