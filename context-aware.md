@@ -4,7 +4,7 @@ Functors are how Den achieves context adaptation and configuration parameterizat
 
 Be sure to read the section about [Functors](functor.html).
 
-> A **Parametric** aspect is one whose sole purpose is to dispatch to its `.includes` _functions_ based on an existing context.
+> A **Parametric** aspect is one that implictly takes a _context_ parameter and *forwards* it to any _function_ registered at `.includes`.
 
 You create a parametric aspect by using one of the `den.lib.parametric` functors detailed below.
 
@@ -20,10 +20,7 @@ den.aspects.foo = den.lib.parametric {
 The `foo` aspect will be able to take any type of context (argument), for example it can be applied with `foo { x = 1; }` and `foo` will **forward** the same context `{ x }` to `bar` or any other of its `.includes` as long as they can take `atLeast` the same argument names.
 
 
-
 ## The `parametric.exactly` Functor
-
-> IMPORTANT: `parametric.exactly` **only** dispatches to `.includes` functions. It will not take care of _owned_ configurations. For that use `parametric` function itself, or `(parametric.withOwn parametric.exactly)`.
 
 For example:
 
@@ -41,9 +38,11 @@ in F
 
 When the `F` aspect is applied like `F { x = 0; y = 1; }`, it will only invoke the `b` function, since it is the ONLY function that takes exactly the named arguments `{ x, y }`, no more, no less.
 
+> IMPORTANT: `parametric.exactly` **only** dispatches to `.includes` functions. It will not take care of _owned_ configurations. See `parametric.withOwn`.
+
+
 ## The `parametric.atLeast` Functor
 
-> IMPORTANT: `parametric.atLeast` **only** dispatches to `.includes` functions. It will not take care of _owned_ configurations. For that use `parametric` function itself, or `(parametric.withOwn parametric.atLeast)`.
 
 Using the same example as before:
 
@@ -61,6 +60,8 @@ in F
 
 Calling `F { x = 1; y = 2; }` will invoke `a` and `b`, including both of their results. In this example, this causes different values of `nixos.foo` to be set.
 
+> IMPORTANT: `parametric.atLeast` **only** dispatches to `.includes` functions. It will not take care of _owned_ configurations. See `parametric.withOwn`.
+
 ## The Definition of `den.default`
 
 The [complete definition](modules/aspects/defaults.nix) of `den.default` is as follows:
@@ -69,13 +70,13 @@ The [complete definition](modules/aspects/defaults.nix) of `den.default` is as f
 den.default = den.lib.parametric.atLeast { };
 ```
 
-This means that the `den.default` aspect is nothing more than a router that will include results from its `.includes` functions according to the current context.
+This means that `den.default` aspect is nothing more than a dispatcher that will include the results from forwarding its given context to all `.includes` functions.
 
 ## The `parametric.withOwn` combinator.
 
 The `parametric` function itself is an alias for `parametric.withOwn parametric.atLeast`.
-Meaning that it will behave like `parametric.atLeast` but it will
-*also* include the aspect _owned_ modules and _static_ includes.
+
+Both `parametric.atLeast` and `parametric.exactly` **only** dispatch to functions. However, the `parametric.withOwn` combinator allows a parametric aspect to **also** include its [_owned_](aspects.html) configurations and [_static_](statics.html) includes.
 
 ## Fixed-Context Aspects and Context Adaptation
 
@@ -88,22 +89,19 @@ The `parametric.expands` functor allows you to append an attribute set to whatev
 This example adapts an aspect by replacing its inner `__functor` twice:
 
 ```nix
-let
-  a = { x, ... }: { nixos.foo = x; };
-  b = { x, y, ... }: { nixos.foo = y; };
+a = { x, ... }: { nixos.foo = x; };
+b = { x, y, ... }: { nixos.foo = y; };
 
-  # when original is used, it will only call a since b needs more context
-  original = parametric.fixedTo { x = 0; } { 
-    includes = [ a b ];
-  };
+# when original is used, it will only call a since b needs more context
+original = parametric.fixedTo { x = 0; } { 
+  includes = [ a b ];
+};
 
-  # replaces the context, but updated will still only invoke a.
-  updated = parametric.fixedTo { x = 1; } original;
+# replaces the context, but it will still only invoke a.
+replaced = parametric.fixedTo { x = 1; } original;
 
-  # when adapted is used, it will call both a and b, { x = 0, y = 2 }
-  adapted = parametric.expands { y = 2; } original;
-
-in adapted
+# when used, it will call both a and b, { x = 0, y = 2 }
+expanded = parametric.expands { y = 2; } original;
 ```
 
 ## Advanced Context Handling
@@ -111,7 +109,7 @@ in adapted
 Note that since all `den.lib.parametric` combinators are themselves functors, the following two are exactly the same:
 
 ```nix
-# functional style: applying to an aspect.
+# recommended functional style: applying to an aspect.
 parametric.atLeast {
   includes = [ a b ];
 };
