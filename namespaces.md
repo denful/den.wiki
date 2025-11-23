@@ -10,15 +10,16 @@ You enable namespaces by having a module like:
 {
   imports = [
 
-    # create local `eg` (example!) namespace. not-flake exposed.
+    # create local `eg` -example!- namespace. false: not flake exposed.
     (inputs.den.namespace "eg" false)
 
-    # you can have several namespaces, create yours
+    # you can have several namespaces, true: exposes flake.denful.yours
     (input.den.namespace "yours" true)
 
-    # you can also mixin other's namespaces
-    (input.den.namespace "ours" inputs.theirs) # from remote
-    (input.den.namespace "ours" true) # from local
+    # you can also mixin from several inputs
+    # just keep in mind that a namespace can be
+    # defined only once, use an array as argument:
+    (input.den.namespace "ours" [ true inputs.mine inputs.theirs ])
   ];
 }
 ```
@@ -34,7 +35,7 @@ Having an aspect namespace is not required but helps a lot
 with organization and conventient access to your aspects.
 
 The following examples use the `vix` namespace,
-inspired by github:vic/vix own namespace pattern.
+inspired by `github:vic/vix` own namespace pattern.
 
 By using an aspect namespace you can:
 
@@ -42,10 +43,7 @@ By using an aspect namespace you can:
 
 ```nix
 {
-    vix.gaming.nixos = ...;
-
-    # instead of:
-    # den.ful.vix.gaming.nixos = ...;
+  vix.gaming.nixos = ...;
 }
 ```
 
@@ -55,10 +53,7 @@ By using an aspect namespace you can:
 # Access the namespace from module args
 { vix, ... }:
 {
-    den.default.includes = [ vix.security ];
-
-    # instead of:
-    # den.default.includes = [ den.ful.vix.security ];
+  den.default.includes = [ vix.security ];
 }
 ```
 
@@ -69,9 +64,8 @@ imports = [
   # Aspects opt-in exposed as flake.denful.<name>
   ( inputs.den.namespace "vix" true)
 
-  # Many flakes can expose to the same namespace and we
-  # can merge them, accessing aspects in a uniform way.
-  ( inputs.den.namespace "vix" inputs.dendrix )
+  # Merge aspects from many sources. Use an array.
+  ( inputs.den.namespace "vix" [ true inputs.dendrix ] )
 ];
 ```
 
