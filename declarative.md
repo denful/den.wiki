@@ -53,6 +53,12 @@ For example, our [`primary-user.nix`](modules/aspects/provides/primary-user.nix)
 
 Host, User, and Home are also submodules, allowing you to go beyond freeform types and add new options that will be type-checked by the Nix module system.
 
+## Base modules (going beyond freeform attributes)
+
+Some times you might want all your hosts having a common config option.
+
+Den provides `den.base.{host,user,home}` modules you can extend with your own custom options, for them to be available on each Host/Home/User conf. See [tests for this](templates/examples/modules/_example/ci/base-conf-modules.nix)
+
 ## Next Step
 
 Once you have some system definitions, you can attach configurations via aspects.
