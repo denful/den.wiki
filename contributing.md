@@ -7,14 +7,14 @@ All PRs are checked against the CI. New features should include a test in [`_exa
 To run tests locally:
 
 ```console
-nix flake check ./checkmate --override-input target .
-nix flake check ./templates/default --override-input den .
+nix flake check github:vic/checkmate --override-input target .
+nix flake check ./templates/examples --override-input den .
 ```
 
 Ensure the code is formatted:
 
 ```console
-nix run ./checkmate#fmt --override-input target .
+nix run github:vic/checkmate#fmt --override-input target .
 ```
 
 ## Hang Out, Say "Hello, Here's a Potato!"
