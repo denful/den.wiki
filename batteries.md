@@ -8,6 +8,8 @@ Den includes several opt-in [`batteries`](modules/aspects/provides), which are g
 - `define-user` - Defines a user at the OS and HM levels.
 - `primary-user` - Makes a user an administrator.
 - `user-shell` - Sets a user's default shell.
+- `inputs'` - Access to flake-parts' per-system-selected `inputs'`.
+- `self'` - Access to flake-parts' per-system-selected `self'`.
 
 All of them are currently being [CI tested](templates/examples/modules/_example/ci), and you can look at examples of their use.
 
