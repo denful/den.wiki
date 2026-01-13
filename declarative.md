@@ -2,7 +2,7 @@
 
 The first step to using Den is to declare the hosts and homes that exist in your infrastructure.
 
-This is intentionally done via a concise, one-liner syntax for the most common use cases. Usage is up to you; some people prefer a single `hosts.nix` file with one line per host. Urgently decommissioning a host requires only a single-line change in your repository.
+This is achieved through concise, one-liner syntax for the most common use cases. Usage is up to you; some people prefer a single `hosts.nix` file with one line per host. Urgently decommissioning a host requires only a single-line change in your repository.
 
 ## Hosts and Users
 
@@ -55,9 +55,9 @@ Host, User, and Home are also submodules, allowing you to go beyond freeform typ
 
 ## Base modules (going beyond freeform attributes)
 
-Some times you might want all your hosts having a common config option.
+Sometimes you might want all your hosts to have a common config option.
 
-Den provides `den.base.{host,user,home}` modules you can extend with your own custom options, for them to be available on each Host/Home/User conf. See [tests for this](templates/examples/modules/_example/ci/base-conf-modules.nix)
+Den provides `den.base.{host,user,home}` modules that you can extend with your own custom options, making them available on each Host/Home/User configuration. See [tests for this](templates/examples/modules/_example/ci/base-conf-modules.nix)
 
 ## Next Step
 
