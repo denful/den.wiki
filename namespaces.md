@@ -81,4 +81,8 @@ imports = [
 }
 ```
 
-> **Working Example:** See [namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/namespace.nix) for a complete test of local and merged namespaces with flake output.
+> **Working Examples:**
+> - [namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/namespace.nix) - Local and merged namespaces with flake output
+> - [deep-nested-namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/deep-nested-namespace.nix) - Deeply nested aspects (5-6 levels) merged from multiple flakes
+> - [angle-bracket-deep.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/angle-bracket-deep.nix) - Angle-bracket syntax with deep nesting
+> - [shared-parametric-aspects.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/shared-parametric-aspects.nix) - Sharing deeply nested aspects between flakes
