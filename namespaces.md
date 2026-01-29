@@ -80,3 +80,5 @@ imports = [
   ];
 }
 ```
+
+> **Working Example:** See [namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/namespace.nix) for a complete test of local and merged namespaces with flake output.

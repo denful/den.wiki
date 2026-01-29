@@ -6,7 +6,7 @@ This is where Den configurations become truly generic and reusable.
 
 Functional aspects can be defined as let-bindings for short, one-shot usage or as part of an `<aspect>.provides` attribute set.
 
-Here's a simplified version of our [user-shell](modules/aspects/provides/user-shell.nix) included battery:
+Here's a simplified version of our [user-shell](https://github.com/vic/den/blob/main/modules/aspects/provides/user-shell.nix) included battery:
 
 ```nix
 den.aspects.utils.provides.myShell = shell: {
@@ -20,3 +20,7 @@ den.aspects.vic.includes = [
 ```
 
 We will continue exploring more advanced functional aspects in the next sections.
+
+> **Working Examples:**
+> - [user-shell.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/user-shell.nix) - Using the user-shell battery
+> - [set-hostname.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/set-hostname.nix) - Parametric hostname setting

@@ -1,16 +1,18 @@
 # Included and Replaceable Batteries
 
-Den includes several opt-in [`batteries`](modules/aspects/provides), which are generic aspects that serve as both examples and integrations, such as:
+Den includes several opt-in [`batteries`](https://github.com/vic/den/blob/main/modules/aspects/provides), which are generic aspects that serve as both examples and integrations:
 
-- `home-manager` - Integrates Home-Manager into `host`s.
-- `unfree` - Enables unfree packages by name.
-- `import-tree` - Imports trees of Nix files, which is particularly useful for loading non-dendritic modules and aiding in migration.
-- `define-user` - Defines a user at the OS and HM levels.
-- `primary-user` - Makes a user an administrator.
-- `user-shell` - Sets a user's default shell.
-- `inputs'` - Access to flake-parts' per-system-selected `inputs'`.
-- `self'` - Access to flake-parts' per-system-selected `self'`.
+| Battery | Description | Working Example |
+|---------|-------------|----------------|
+| `home-manager` | Integrates Home-Manager into hosts | [home-managed.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/home-managed.nix) |
+| `unfree` | Enables unfree packages by name | [unfree.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/unfree.nix) |
+| `import-tree` | Imports trees of Nix files (useful for migration) | [import-tree.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/import-tree.nix) |
+| `define-user` | Defines a user at OS and HM levels | [define-user.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/define-user.nix) |
+| `primary-user` | Makes a user an administrator | [primary-user.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/primary-user.nix) |
+| `user-shell` | Sets a user's default shell | [user-shell.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/user-shell.nix) |
+| `inputs'` | Access to flake-parts' per-system-selected inputs | [special-args.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/special-args.nix) |
+| `self'` | Access to flake-parts' per-system-selected self | [special-args.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/special-args.nix) |
 
-All of them are currently being [CI tested](templates/examples/modules/_example/ci), and you can look at examples of their use.
+All batteries are [CI tested](https://github.com/vic/den/tree/main/templates/examples/modules/_example/ci).
 
 Other, more powerful batteries are available via [`denful`](https://github.com/vic/denful).

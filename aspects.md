@@ -1,6 +1,6 @@
 # Aspect-Oriented Configurations
 
-Den [creates an aspect](modules/aspects/definition.nix) for each Host, User, and Home you define. The aspect can be accessed via its name, `den.aspects.<name>`.
+Den [creates an aspect](https://github.com/vic/den/blob/main/modules/aspects/definition.nix) for each Host, User, and Home you define. The aspect can be accessed via its name, `den.aspects.<name>`.
 
 For our previous example, the user `vic` has an aspect `den.aspects.vic`. If desired, multiple hosts, users, or homes can share the same aspect name. For example, you can have the same `vic` aspect in a NixOS Home-managed instance and as a standalone Home-Manager instance on Darwin.
 
@@ -29,6 +29,8 @@ den.aspects.my-laptop = {
   # or any other possible nix class.
 };
 ```
+
+> **Working Example:** See [user-specific-hm-config.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/user-specific-hm-config.nix) for user aspect configuration.
 
 ### Provides
 
@@ -61,3 +63,7 @@ den.aspects.vic = {
 ```
 
 When the `vic.homeManager` module is retrieved, all `homeManager` modules from its transitive dependencies (`includes`) will also be imported into a single module.
+
+> **Working Examples:**
+> - [custom-nixos-module.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/custom-nixos-module.nix) - Importing third-party NixOS modules
+> - [custom-home-managed-package.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/custom-home-managed-package.nix) - Static aspect includes

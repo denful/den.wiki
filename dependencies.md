@@ -1,10 +1,10 @@
 # Dependency System
 
-Den implements its [dependency](modules/aspects/dependencies.nix) system between Hosts, Users, and Homes by using _contexts_.
+Den implements its [dependency](https://github.com/vic/den/blob/main/modules/aspects/dependencies.nix) system between Hosts, Users, and Homes by using _contexts_.
 
-An aspect is basically a function that returns a set of configurations. The argument to this function is what Den calls a **context**; specifically, the argument's attribute names and the required arguments a [function can take](nix/fn-can-take.nix) is what decides if a function is invoked or not.
+An aspect is basically a function that returns a set of configurations. The argument to this function is what Den calls a **context**; specifically, the argument's attribute names and the required arguments a [function can take](https://github.com/vic/den/blob/main/nix/fn-can-take.nix) is what decides if a function is invoked or not.
 
-It is the job of Den's `takes.atLeast`, `takes.exactly`, and `funk` [combinator](nix/lib.nix) to select and apply the context only to functions from `<aspect>.includes` that support the context.
+It is the job of Den's `takes.atLeast`, `takes.exactly`, and `funk` [combinator](https://github.com/vic/den/blob/main/nix/lib.nix) to select and apply the context only to functions from `<aspect>.includes` that support the context.
 
 Read the following sections to learn about the different context variants that Den uses by default.
 
@@ -41,7 +41,7 @@ This will only apply to `{ OS, host }` and not to `{ OS, host, user }`. Avoiding
 
 Given the flexibility of `den.default`, it is recommended to use precise contexts or install parametric aspects specifically at particular host, user, or home aspects instead of abusing `den.default`.
 
-As an example of creating your own routers, see the default-template's [routes.nix](templates/default/modules/aspects/eg/routes.nix)
+As an example of creating your own routers, see the default-template's [routes.nix](https://github.com/vic/den/blob/main/templates/default/modules/aspects/eg/routes.nix)
 
 ## Creating Your Own Intent Context
 

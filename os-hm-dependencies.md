@@ -4,9 +4,9 @@ When [home-manager integration](modules/aspects/provides/home-manager.nix) has b
 
 ## The `{ HM, user }` _Intent_ Context
 
-The [home-manager.nix](modules/aspects/provides/home-manager.nix) integration starts by applying the `userAspect` to the initial context `{ HM, user, host }`.
+The [home-manager.nix](https://github.com/vic/den/blob/main/modules/aspects/provides/home-manager/hm-integration.nix) integration starts by applying the `userAspect` to the initial context `{ HM, user, host }`.
 
-Similarly to what happened for the OS, the [`dependency`](modules/aspects/dependencies.nix) system does the following steps:
+Similarly to what happened for the OS, the [`dependency`](https://github.com/vic/den/blob/main/modules/aspects/dependencies.nix) system does the following steps:
 
 - Obtains _owned_-configurations and _static_-includes from `den.default`.
 

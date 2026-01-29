@@ -4,7 +4,7 @@
 
 Suppose you have a single `hostAspect` and a single `userAspect`. An OS-level configuration -one whose `class` is `nixos` or `darwin`- starts by applying the hostAspect to `{ OS, host }` (the initial, or _intent_ context). Here, `host` is the `den.hosts.<system>.<host>` value, and `OS` is a self-reference to the aspect that is being applied.
 
-The `hostAspect` must then return the whole OS configuration. This is done, by including the results of calling other aspects with a context, this is the job of Den's [`dependency`](modules/aspects/dependencies.nix) system.
+The `hostAspect` must then return the whole OS configuration. This is done, by including the results of calling other aspects with a context, this is the job of Den's [`dependency`](https://github.com/vic/den/blob/main/modules/aspects/dependencies.nix) system.
 
 ### Steps that happen to collect the complete `OS` configuration.
 

@@ -64,7 +64,7 @@ Calling `F { x = 1; y = 2; }` will invoke `a` and `b`, including both of their r
 
 ## The Definition of `den.default`
 
-The [complete definition](modules/aspects/defaults.nix) of `den.default` is as follows:
+The [complete definition](https://github.com/vic/den/blob/main/modules/aspects/defaults.nix) of `den.default` is as follows:
 
 ```nix
 den.default = den.lib.parametric.atLeast { };
@@ -125,6 +125,6 @@ The first alternative is the recommended use, since it is more idiomatic and doe
 surfaces knowledge about the internal `__functor`.
 
 However, for more advanced aspects, you can provide your own `__functor` attribute.
-Read the [`parametric` code](nix/lib.nix) for how to build your own.
+Read the [`parametric` code](https://github.com/vic/den/blob/main/nix/lib.nix) for how to build your own.
 
-Also, reading the [tests](templates/examples/modules/_example/ci/parametric-with-owned.nix) for these parametric functors can be of help.
+> **Working Example:** See [parametric-with-owned.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/parametric-with-owned.nix) for comprehensive tests of parametric functors including `fixedTo` and `expands`.

@@ -6,9 +6,9 @@
 [Quick-start](start.md)
 
 - [Den Basics]()
-  -  [Declarative systems](declarative.md)
-  -  [Aspect-oriented configurations](aspects.md)
-  -  [The One `den.default` aspect](default.md)
+  - [Declarative systems](declarative.md)
+  - [Aspect-oriented configurations](aspects.md)
+  - [The One `den.default` aspect](default.md)
 
 - [Including Aspects]()
   - [Static aspects (attribute sets)](statics.md)
@@ -17,6 +17,7 @@
 - [The Funk-core of Den]()
   - [Functors in aspects](functor.md)
   - [Context-aware aspects](context-aware.md)
+  - [Intent contexts](initial-context.md)
 
 - [Dependency System](dependencies.md)
   - [OS configuration dependencies](os-dependencies.md)

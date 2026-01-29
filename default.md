@@ -1,4 +1,4 @@
-# One aspect to [define](modules/aspects/definition.nix) them all, and in dependencies.nix bind them.
+# One aspect to [define](https://github.com/vic/den/blob/main/modules/aspects/definition.nix) them all, and in dependencies.nix bind them.
 
 Den uses the `den.default` aspect as a backbone for providing **shared** values, since **each** Host, User, and Home automatically includes it.
 
@@ -11,6 +11,8 @@ den.default.nixos.system.stateVersion = "25.11";
 den.default.darwin.system.stateVersion = 6;
 den.default.homeManager.programs.vim.enable = true;
 ```
+
+> **Working Example:** See [defaults.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/defaults.nix) for global default settings.
 
 ## Default Dependencies
 

@@ -11,3 +11,8 @@ Since (functional) aspects can take Host, User, and Home data via their context 
 
 However, at times you may have no other option. For example, if you want a standalone Home-Manager to have access to the `osConfig` of a particular host, you can [achieve it](https://github.com/vic/den/discussions/32) by specifying a custom `instantiate` attribute on the `home` object. Be warned that using `specialArgs` is an anti-pattern in Dendritic and should be avoided unless absolutely necessary.
 
+> **Working Examples:**
+> - [special-args.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/special-args.nix) - Using `self'` and `inputs'` batteries
+> - [standalone-hm-special-args-osconfig.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/standalone-hm-special-args-osconfig.nix) - Standalone HM with osConfig access
+> - [homes.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/homes.nix) - Custom instantiate with extraSpecialArgs
+

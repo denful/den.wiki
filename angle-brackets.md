@@ -50,3 +50,5 @@ Then, bring `__findFile` into scope from module args:
   den.default.includes = [ <den/home-manager> ];
 }
 ```
+
+> **Working Example:** See [namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/namespace.nix) for comprehensive tests of angle-brackets syntax with namespaces.
