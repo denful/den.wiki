@@ -20,15 +20,17 @@
 
 <img width="300" height="300" alt="den" src="https://github.com/user-attachments/assets/af9c9bca-ab8b-4682-8678-31a70d510bbb" />
 
-- Dendritic: each module configures **same** concern over **different** Nix classes.
+- [Dendritic](https://github.com/mightyiam/dendritic): **same** concern across **different** Nix classes.
 
 - Create [DRY](modules/aspects/provides/unfree.nix) & [`class`-generic](modules/aspects/provides/primary-user.nix) modules.
 
 - [Parametric](modules/aspects/provides/define-user.nix) over `host`/`home`/`user`.
 
-- [Share](templates/default/modules/namespace.nix) aspects across systems & repos.
-
 - Context-aware [dependencies](modules/aspects/dependencies.nix): user/host contributions.
+
+- [templates/noflake](templates/noflake). Works with stable Nix (no-flakes) and needs no flake-parts.
+
+- [Share](templates/default/modules/namespace.nix) aspects across systems & repos.
 
 - [Routable](templates/default/modules/aspects/eg/routes.nix) configurations.
 
@@ -36,7 +38,7 @@
 
 - Use `stable`/`unstable` channels per config.
 
-- Freeform `host`/`user`/`home` [schemas](modules/_types.nix) (no `specialArgs`).
+- Freeform `host`/`user`/`home` [schemas](modules/_types.nix) (no `specialArgs`) with base modules.
 
 - Multi-platform, multi-tenant hosts.
 
@@ -48,8 +50,7 @@
 
 - Concepts [documented](https://vic.github.io/den).
 
-Need more __batteries__? See [vic/denful](https://github.com/vic/denful).
-
+Need more **batteries**? See [vic/denful](https://github.com/vic/denful).
 
 **❄️ Try it now!**
 
@@ -66,7 +67,6 @@ nix flake init -t github:vic/den
 nix flake update den
 nix run .#vm
 ```
-
 
 **Real-world examples for inspiration**
 
@@ -133,19 +133,19 @@ Any module can contribute configurations to aspects.
     # modules in a single file:
 
     # any NixOS configuration
-    nixos  = { 
+    nixos  = {
       # A nixos class module, see NixOS options.
       # import third-party NixOS modules
-      imports = [ 
+      imports = [
         inputs.disko.nixosModules.disko
       ];
       disko.devices = { /* ... */ };
     };
     # any nix-darwin configuration
-    darwin = { 
+    darwin = {
       # import third-party Darwin modules
-      imports = [ 
-        inputs.nix-homebrew.darwinModules.nix-homebrew 
+      imports = [
+        inputs.nix-homebrew.darwinModules.nix-homebrew
       ];
       nix-homebrew.enableRosetta = true;
     };
@@ -163,9 +163,9 @@ Any module can contribute configurations to aspects.
     nixos.users.users = {
       vic.description = "oeiuwq";
     };
-    includes = [ 
-      den.aspects.tiling-wm 
-      den._.primary-user 
+    includes = [
+      den.aspects.tiling-wm
+      den._.primary-user
     ];
   };
 }
@@ -177,7 +177,7 @@ Any module can contribute configurations to aspects.
 
 You are done! You know everything to start creating configurations with `den`.
 
-Feel free to to __explore__ the codebase, particularly our [included batteries](modules/aspects/provides) and [tests](templates/examples/modules/_example/ci).
+Feel free to to **explore** the codebase, particularly our [included batteries](modules/aspects/provides) and [tests](templates/examples/modules/_example/ci).
 
 ## Learn more at our [documentation website](https://vic.github.io/den)
 
