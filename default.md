@@ -12,7 +12,7 @@ den.default.darwin.system.stateVersion = 6;
 den.default.homeManager.programs.vim.enable = true;
 ```
 
-> **Working Example:** See [defaults.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/defaults.nix) for global default settings.
+> **Working Example:** See [defaults.nix](https://github.com/vic/den/blob/main/templates/ci/modules/defaults.nix) for global default settings.
 
 ## Default Dependencies
 

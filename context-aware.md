@@ -127,4 +127,4 @@ surfaces knowledge about the internal `__functor`.
 However, for more advanced aspects, you can provide your own `__functor` attribute.
 Read the [`parametric` code](https://github.com/vic/den/blob/main/nix/lib.nix) for how to build your own.
 
-> **Working Example:** See [parametric-with-owned.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/parametric-with-owned.nix) for comprehensive tests of parametric functors including `fixedTo` and `expands`.
+> **Working Example:** See [parametric-with-owned.nix](https://github.com/vic/den/blob/main/templates/ci/modules/parametric-with-owned.nix) for comprehensive tests of parametric functors including `fixedTo` and `expands`.

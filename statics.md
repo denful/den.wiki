@@ -23,4 +23,4 @@ den.aspects.vic.includes = [
 ];
 ```
 
-> **Working Example:** See [custom-home-managed-package.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/custom-home-managed-package.nix) demonstrating static aspect includes without duplication.
+> **Working Example:** See [custom-home-managed-package.nix](https://github.com/vic/den/blob/main/templates/ci/modules/custom-home-managed-package.nix) demonstrating static aspect includes without duplication.

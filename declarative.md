@@ -4,7 +4,7 @@ The first step to using Den is to declare the hosts and homes that exist in your
 
 This is achieved through concise, one-liner syntax for the most common use cases. Usage is up to you; some people prefer a single `hosts.nix` file with one line per host. Urgently decommissioning a host requires only a single-line change in your repository.
 
-> **Working Example:** See [hosts.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/hosts.nix) for a complete example of host declarations.
+> **Working Example:** See [hosts.nix](https://github.com/vic/den/blob/main/templates/ci/modules/hosts.nix) for a complete example of host declarations.
 
 ## Hosts and Users
 
@@ -47,7 +47,7 @@ Similarly, home declarations are simple.
 den.homes.aarch64-darwin.vic = { };
 ```
 
-> **Working Example:** See [homes.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/homes.nix) for standalone home-manager configurations.
+> **Working Example:** See [homes.nix](https://github.com/vic/den/blob/main/templates/ci/modules/homes.nix) for standalone home-manager configurations.
 
 ## Hosts, Users and Homes are `freeform` types.
 
@@ -63,7 +63,7 @@ Sometimes you might want all your hosts to have a common config option.
 
 Den provides `den.base.{host,user,home}` modules that you can extend with your own custom options, making them available on each Host/Home/User configuration.
 
-> **Working Example:** See [base-conf-modules.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/base-conf-modules.nix) for tests demonstrating custom base module options.
+> **Working Example:** See [base-conf-modules.nix](https://github.com/vic/den/blob/main/templates/ci/modules/base-conf-modules.nix) for tests demonstrating custom base module options.
 
 ## Next Step
 

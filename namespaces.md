@@ -82,8 +82,8 @@ imports = [
 ```
 
 > **Working Examples:**
-> - [namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/namespace.nix) - Local and merged namespaces with flake output
-> - [deep-nested-namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/deep-nested-namespace.nix) - Deeply nested aspects (5-6 levels) merged from multiple flakes
-> - [angle-bracket-deep.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/angle-bracket-deep.nix) - Angle-bracket syntax with deep nesting
-> - [shared-parametric-aspects.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/shared-parametric-aspects.nix) - Sharing deeply nested aspects between flakes
-> - [cross-flake-parametric.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/cross-flake-parametric.nix) - cross-flake integration: consuming aspects from a separate provider flake
+> - [namespace.nix](https://github.com/vic/den/blob/main/templates/ci/modules/namespace.nix) - Local and merged namespaces with flake output
+> - [deep-nested-namespace.nix](https://github.com/vic/den/blob/main/templates/ci/modules/deep-nested-namespace.nix) - Deeply nested aspects (5-6 levels) merged from multiple flakes
+> - [angle-bracket-deep.nix](https://github.com/vic/den/blob/main/templates/ci/modules/angle-bracket-deep.nix) - Angle-bracket syntax with deep nesting
+> - [shared-parametric-aspects.nix](https://github.com/vic/den/blob/main/templates/ci/modules/shared-parametric-aspects.nix) - Sharing deeply nested aspects between flakes
+> - [cross-flake-parametric.nix](https://github.com/vic/den/blob/main/templates/ci/modules/cross-flake-parametric.nix) - cross-flake integration: consuming aspects from a separate provider flake

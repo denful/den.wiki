@@ -12,18 +12,18 @@ Den includes a small set of batteries that serve as generic aspect examples and 
 
 - [Getting Started](start.md) - Initialize your first Den project
 - [Batteries Included](batteries.md) - Built-in reusable aspects
-- [All CI Tests](https://github.com/vic/den/tree/main/templates/examples/modules/_example/ci) - Working examples for every feature
+- [All CI Tests](https://github.com/vic/den/tree/main/templates/ci/modules) - Working examples for every feature
 
 ## Feature Overview
 
 | Feature | Description | Example |
 |---------|-------------|---------|
-| Declarative hosts/homes | Simple one-liner syntax | [hosts.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/hosts.nix) |
+| Declarative hosts/homes | Simple one-liner syntax | [hosts.nix](https://github.com/vic/den/blob/main/templates/ci/modules/hosts.nix) |
 | Aspect-oriented configs | Compose configurations via aspects | [aspects.md](aspects.md) |
-| Parametric aspects | Context-aware dynamic configuration | [parametric-with-owned.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/parametric-with-owned.nix) |
-| Home-Manager integration | Seamless HM integration | [home-managed.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/home-managed.nix) |
+| Parametric aspects | Context-aware dynamic configuration | [parametric-with-owned.nix](https://github.com/vic/den/blob/main/templates/ci/modules/parametric-with-owned.nix) |
+| Home-Manager integration | Seamless HM integration | [home-managed.nix](https://github.com/vic/den/blob/main/templates/ci/modules/home-managed.nix) |
 | Bidirectional deps | Hosts configure users and vice versa | [bidirectional.md](bidirectional.md) |
-| Namespaces | Share aspects across flakes | [namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/namespace.nix) |
-| WSL support | Windows Subsystem for Linux | [enable-wsl-host.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/enable-wsl-host.nix) |
+| Namespaces | Share aspects across flakes | [namespace.nix](https://github.com/vic/den/blob/main/templates/ci/modules/namespace.nix) |
+| WSL support | Windows Subsystem for Linux | [enable-wsl-host.nix](https://github.com/vic/den/blob/main/templates/ci/modules/enable-wsl-host.nix) |
 
 

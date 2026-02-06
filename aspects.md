@@ -30,7 +30,7 @@ den.aspects.my-laptop = {
 };
 ```
 
-> **Working Example:** See [user-specific-hm-config.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/user-specific-hm-config.nix) for user aspect configuration.
+> **Working Example:** See [user-specific-hm-config.nix](https://github.com/vic/den/blob/main/templates/ci/modules/user-specific-hm-config.nix) for user aspect configuration.
 
 ### Provides
 
@@ -65,5 +65,5 @@ den.aspects.vic = {
 When the `vic.homeManager` module is retrieved, all `homeManager` modules from its transitive dependencies (`includes`) will also be imported into a single module.
 
 > **Working Examples:**
-> - [custom-nixos-module.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/custom-nixos-module.nix) - Importing third-party NixOS modules
-> - [custom-home-managed-package.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/custom-home-managed-package.nix) - Static aspect includes
+> - [custom-nixos-module.nix](https://github.com/vic/den/blob/main/templates/ci/modules/custom-nixos-module.nix) - Importing third-party NixOS modules
+> - [custom-home-managed-package.nix](https://github.com/vic/den/blob/main/templates/ci/modules/custom-home-managed-package.nix) - Static aspect includes

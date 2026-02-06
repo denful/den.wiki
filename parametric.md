@@ -22,5 +22,5 @@ den.aspects.vic.includes = [
 We will continue exploring more advanced functional aspects in the next sections.
 
 > **Working Examples:**
-> - [user-shell.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/user-shell.nix) - Using the user-shell battery
-> - [set-hostname.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/set-hostname.nix) - Parametric hostname setting
+> - [user-shell.nix](https://github.com/vic/den/blob/main/templates/ci/modules/user-shell.nix) - Using the user-shell battery
+> - [set-hostname.nix](https://github.com/vic/den/blob/main/templates/ci/modules/set-hostname.nix) - Parametric hostname setting

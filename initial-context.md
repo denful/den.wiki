@@ -30,10 +30,10 @@ Den provides a special context for detecting hosts that have home-manager enable
 
 - `HM-OS-HOST` - Only present for hosts with HM-supported OS and at least one homeManager-class user
 
-> **Working Example:** See [hm-enabled-host.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/hm-enabled-host.nix) for using `HM-OS-HOST` context to conditionally configure hosts.
+> **Working Example:** See [hm-enabled-host.nix](https://github.com/vic/den/blob/main/templates/ci/modules/hm-enabled-host.nix) for using `HM-OS-HOST` context to conditionally configure hosts.
 
 ## Creating Custom Contexts
 
 You can create your own contexts for specialized dependency handling. Any attribute set can serve as a context - the key is matching the required arguments of your parametric functions.
 
-> **Working Example:** See [parametric-with-owned.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/parametric-with-owned.nix) for advanced context manipulation with `fixedTo` and `expands`.
+> **Working Example:** See [parametric-with-owned.nix](https://github.com/vic/den/blob/main/templates/ci/modules/parametric-with-owned.nix) for advanced context manipulation with `fixedTo` and `expands`.

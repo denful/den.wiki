@@ -51,4 +51,4 @@ Then, bring `__findFile` into scope from module args:
 }
 ```
 
-> **Working Example:** See [namespace.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/ci/namespace.nix) for comprehensive tests of angle-brackets syntax with namespaces.
+> **Working Example:** See [namespace.nix](https://github.com/vic/den/blob/main/templates/ci/modules/namespace.nix) for comprehensive tests of angle-brackets syntax with namespaces.

@@ -4,4 +4,4 @@ At times, you may need to restrict certain hosts to specific Nixpkgs channels. F
 
 This can be achieved by using the `instantiate` attribute.
 
-> **Working Example:** See [hosts.nix](https://github.com/vic/den/blob/main/templates/examples/modules/_example/hosts.nix#L21) for an example of using custom nixpkgs channels for specific hosts.
+> **Working Example:** See [hosts.nix](https://github.com/vic/den/blob/main/templates/ci/modules/hosts.nix#L21) for an example of using custom nixpkgs channels for specific hosts.

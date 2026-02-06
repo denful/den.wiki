@@ -2,7 +2,7 @@
 
 All kinds of contributions are welcome.
 
-All PRs are checked against the CI. New features should include a test in [`_example/ci/`](templates/examples/modules/_example/ci).
+All PRs are checked against the CI. New features should include a test in [`templates/ci/modules`](templates/ci/modules).
 
 To run tests locally:
 
