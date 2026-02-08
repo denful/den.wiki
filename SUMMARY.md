@@ -37,3 +37,5 @@
   - [Community support (discussions)](discussions.md)
   - [Contributing Guide](contributing.md)
 
+- [Debugging Tips](debugging.md)
+
