@@ -32,11 +32,10 @@
   - [Custom factories for any Nix `class`](factories.md)
   - [Different input channels per system](channels.md)
   - [Experimental: Angle-Brackets syntax](angle-brackets.md)
-
-- [Social Den]()
   - [Shareable aspects (namespaces)](namespaces.md)
-  - [Community support (discussions)](discussions.md)
-  - [Contributing Guide](contributing.md)
 
+- [Migration Guide](migration.md)
 - [Debugging Tips](debugging.md)
+- [Contributing Guide](contributing.md)
+- [Community support (discussions)](discussions.md)
 
