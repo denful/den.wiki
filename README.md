@@ -46,6 +46,8 @@
 
 - Opt-in [`<angle/brackets>`](https://vic.github.io/den/angle-brackets.html) aspect resolution.
 
+- _Incremental_ adoption and _unobstrusive_ [migration](https://vic.github.io/den/migration.html) plan.
+
 - Features [tested](templates/ci).
 
 - REPL [friendly](https://github.com/vic/den/blob/f5c44098e4855e07bf5cbcec00509e75ddde4220/templates/bogus/modules/bug.nix#L34) [debugging](https://den.oeiuwq.com/debugging.html).
@@ -190,7 +192,7 @@ Any module can contribute configurations to [aspects](https://github.com/vic/fla
     # modules in a single file:
 
     # any NixOS configuration
-    nixos  = {
+    nixos  = { pkgs, ... }: {
       # A nixos class module, see NixOS options.
       # import third-party NixOS modules
       imports = [
@@ -217,7 +219,7 @@ Any module can contribute configurations to [aspects](https://github.com/vic/fla
 # modules/vic.nix
 { den, ... }: {
   den.aspects.vic = {
-    homeManager = { /* ... */ };
+    homeManager = { pkgs, ... }: { /* ... */ };
     # User contribs to host
     nixos.users.users = {
       vic.description = "oeiuwq";
