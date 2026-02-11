@@ -23,7 +23,7 @@ den.default.includes = [
 ];
 ```
 
-The function will be invoked whenever a the aspect is applied to an argument that has at least the `host` attribute. This could happen for several different contexts, like `{ OS, host }` initially, and later `{ OS, host, user }` for each host user, or others like `{ HM, host, user}`, or even your own custom contexts.
+The function will be invoked whenever a the aspect is applied to an argument that has at least the `host` attribute. This could happen for several different contexts, like `{ OS, host }` initially, and later `{ OS, host, user }` for each host user, or others like `{ HM, host, user}` when home-manager integration is enabled, or even your own custom contexts.
 
 If the context is too loose and applies multiple times, it is possible that the resulting value of the function will produce duplicate configuration values. This is more evident on `listOf _`-type configuration options, where your function will generate duplicated values for each time the function was called.
 
@@ -35,7 +35,7 @@ den.default.includes = [
 ];
 ```
 
-This will only apply to `{ OS, host }` and not to `{ OS, host, user }`. Avoiding duplication for each of the host's users.
+This will only apply to `{ OS, host }` and not to `{ OS, host, user }`. Avoiding duplication of options for each of the host's users.
 
 ## With Great Power Comes Great Responsibility
 

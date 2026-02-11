@@ -19,7 +19,8 @@
   - [Context-aware aspects](context-aware.md)
   - [Intent contexts](initial-context.md)
 
-- [Dependency System](dependencies.md)
+- [Context Propagation]()
+  - [Dependency System](dependencies.md)
   - [OS configuration dependencies](os-dependencies.md)
   - [OS HomeManaged dependencies](os-hm-dependencies.md)
   - [Standalone HomeManager dependencies](hm-dependencies.md)
