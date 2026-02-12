@@ -36,9 +36,11 @@ temporarely expose `den` as flake output so you can inspect `den.aspects.<foo>`
 
 ## trace context keys
 
+Adding the following parametric include will give you traces of how context is applied.
+
 ```nix
 den.default.includes = [
-  (context: builtins.trace context { })
+  (context: builtins.trace (builtins.attrNames context) { })
 ];
 ```
 
