@@ -56,7 +56,7 @@ The result of that exploration was [flake-aspects](https://github.com/vic/flake-
 
 Den emerged naturally as framework upon `flake-aspects`. Den focuses more on structure and on social aspects.
 
-Den, being a framework, defines certain la:
+Den, being a framework, tries to answer some specific issues:
 
 - How to define entities on your infra:
   
@@ -87,6 +87,6 @@ And this exploration is all part of the `dendrix` initiative. Trying to come up 
 
 So, `dendrix` became something like an index of browsable aspects found in GitHub, my intention was that showing the different aspects each people produces would motivate re-usability, because a major problem I see in the Nix community is most people just copy and paste and/or re-invent the wheel in so many infinite ways. 
 
-Den and my other Dendritic tools are more about giving to others (useful software), not just about make things work locally.
+Den is more about giving to others (creating useful Nix software/configurations), not just about make things work locally.
 
-> den and [vic](https://bsky.app/profile/oeiuwq.bsky.social)'s [dendritic libs](https://vic.github.io/dendrix/Dendritic-Ecosystem.html#vics-dendritic-libraries) made for you with Love++ and AI--. If you like my work, consider [sponsoring](https://github.com/sponsors/vic)
+> I've been working over a year on these [dendritic libs](https://vic.github.io/dendrix/Dendritic-Ecosystem.html#vics-dendritic-libraries), but time is our most scarce resource. If you like my work, consider [sponsoring](https://github.com/sponsors/vic)
