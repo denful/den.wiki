@@ -3,6 +3,7 @@
 [README](README.md)
 
 [Welcome to Den](welcome.md)
+[Motivation](motivation.md)
 [Quick-start](start.md)
 
 - [Den Basics]()
