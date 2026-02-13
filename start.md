@@ -28,10 +28,13 @@ It also includes a GitHub action. We will soon provide an easy way to integrate 
 | `default` | Batteries included, recommended for most users |
 | `minimal` | Minimalistic setup with just the essentials |
 | `examples` | API examples and CI tests for all features |
+| `noflake` | Usage without Nix flakes nor flake-parts and nix-maid in place of home-manager |
 
 ## Next Steps
 
 1. Read [Declarative Systems](declarative.md) to understand host/user declarations
 2. Explore [Aspects](aspects.md) to learn about configuration composition
 3. Check the [Batteries](batteries.md) for built-in features
+4. See our [Migration](migration.md) guide to [slowly](https://github.com/vic/den/discussions/151#discussioncomment-15797741) adopt into existing flakes.
+5. Take a look at [Debugging Tips](debugging.md)
 
