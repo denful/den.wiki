@@ -37,4 +37,5 @@ It also includes a GitHub action. We will soon provide an easy way to integrate 
 3. Check the [Batteries](batteries.md) for built-in features
 4. See our [Migration](migration.md) guide to [slowly](https://github.com/vic/den/discussions/151#discussioncomment-15797741) adopt into existing flakes.
 5. Take a look at [Debugging Tips](debugging.md)
+6. [Reach](https://github.com/vic/den/discussions/116) other people using Den. [GH discussions](https://github.com/vic/den/discussions), [Zulip chat](https://oeiuwq.zulipchat.com/#narrow/channel/548534-den), [Matrix channel](https://matrix.to/#/#den-lib:matrix.org)
 
