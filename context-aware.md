@@ -104,6 +104,20 @@ replaced = parametric.fixedTo { x = 1; } original;
 expanded = parametric.expands { y = 2; } original;
 ```
 
+The `parametric.fixedTo` functor is also useful when the aspect receives function args that it also wants to forward to its `includes`.
+
+```nix
+setHostName = { host, ... }: { nixos.networking.hostName = host.name; };
+
+conditionalConfig = 
+  { host, ... }@ctx: 
+  parametric.fixedTo ctx { 
+    includes = lib.optional (host.name == "igloo") setHostName; 
+  }; 
+```
+
+Albeit somewhat contrived, the example above showcases how the `conditionalConfig` aspect is using the `host` argument to determine whether to include the `setHostName` aspect, while simultaneously forwarding the entire `ctx` to its included aspects by using `parametric.fixedTo`.
+
 ## Advanced Context Handling
 
 Note that since all `den.lib.parametric` combinators are themselves functors, the following two are exactly the same:
